@@ -263,8 +263,8 @@ function drawTitle(ctx, world) {
   ctx.fillStyle = COLORS.inkDim;
   ctx.font = '500 20px system-ui, sans-serif';
   ctx.fillText('WASD or arrow keys to fly · mouse to aim · hold click or Space to fire', FIELD.width / 2, 386);
-  ctx.fillText('Chain kills to raise the multiplier. Close calls pay best —', FIELD.width / 2, 418);
-  ctx.fillText('but a hit breaks the chain and costs a life.', FIELD.width / 2, 446);
+  ctx.fillText('Chain kills back to back to raise the multiplier, up to x8 —', FIELD.width / 2, 418);
+  ctx.fillText('but one hit breaks the chain and costs a life.', FIELD.width / 2, 446);
   ctx.fillStyle = COLORS.fruit;
   ctx.fillText('Sunfruit scores · hearts mend · the blue bloom fires twice as fast', FIELD.width / 2, 486);
   if (Math.floor(state.time * 1.6) % 2 === 0) {
