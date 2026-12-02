@@ -64,13 +64,19 @@ function announce() {
 if (shotName !== null) {
   // A staged scene: play it forward once, draw the held frame, and keep redrawing it (the
   // banner and blink animations read state.time, which no longer advances, so it is still).
+  // window.__shotReady tells the screenshot driver the held frame is on screen.
   stageShot(shotName, world);
+  let drawn = false;
   const renderShot = () => {
     ctx.setTransform(1, 0, 0, 1, 0, 0);
     ctx.fillStyle = '#081a10';
     ctx.fillRect(0, 0, canvas.width, canvas.height);
     ctx.setTransform(view.scale, 0, 0, view.scale, view.left, view.top);
     draw(ctx, world);
+    if (!drawn) {
+      drawn = true;
+      window.__shotReady = true;
+    }
     requestAnimationFrame(renderShot);
   };
   renderShot();
